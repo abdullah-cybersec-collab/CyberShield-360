@@ -1,0 +1,347 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user security profile with AES-256-GCM encrypted username and email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "usernameCiphertext": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "usernameIv": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "usernameTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "emailCiphertext": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "emailIv": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "emailTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "encryptionAlgorithm": {
+          "type": "string",
+          "enum": ["AES-256-GCM"]
+        },
+        "phisBestScore": {
+          "type": "number"
+        },
+        "phisAttempts": {
+          "type": "number"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["cyber", "matrix", "neon", "sunset", "ocean"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "usernameCiphertext",
+        "usernameIv",
+        "usernameTag",
+        "emailCiphertext",
+        "emailIv",
+        "emailTag",
+        "encryptionAlgorithm",
+        "phisBestScore",
+        "phisAttempts",
+        "theme",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultEntry": {
+      "title": "VaultEntry",
+      "description": "Encrypted credential stored in the user's Password Manager vault.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "domain": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Developer", "Social Media", "Financial", "Personal"]
+        },
+        "usernameCiphertext": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "usernameIv": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "usernameTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "passwordCiphertext": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "passwordIv": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "passwordTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "encryptionAlgorithm": {
+          "type": "string",
+          "enum": ["AES-256-GCM"]
+        },
+        "strengthScore": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "serviceName",
+        "domain",
+        "category",
+        "usernameCiphertext",
+        "usernameIv",
+        "usernameTag",
+        "passwordCiphertext",
+        "passwordIv",
+        "passwordTag",
+        "encryptionAlgorithm",
+        "strengthScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScanLog": {
+      "title": "ScanLog",
+      "description": "Security scan log entry created by user modules.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "module": {
+          "type": "string",
+          "enum": [
+            "Password Manager",
+            "Breach Checker",
+            "MalwareScan",
+            "MailGuard",
+            "LinkLens",
+            "PhisAware",
+            "Security Center"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "risk": {
+          "type": "string",
+          "enum": ["Low", "Medium", "High"]
+        },
+        "signalsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "module", "target", "risk", "signalsCount", "createdAt"]
+    },
+    "SecurityEvent": {
+      "title": "SecurityEvent",
+      "description": "Audit trail of sign-ins, encryption, and security profile events.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "sign_in",
+            "vault_write",
+            "vault_decrypt",
+            "profile_update",
+            "security_audit"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "eventType", "detail", "createdAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Unique handle index mapping normalized username to owner UID and AES-256-GCM encrypted email envelope.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "emailCiphertext": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "emailIv": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "emailTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "encryptionAlgorithm": {
+          "type": "string",
+          "enum": ["AES-256-GCM"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "emailCiphertext",
+        "emailIv",
+        "emailTag",
+        "encryptionAlgorithm",
+        "createdAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact inquiry submitted through the CyberShield 360 Contact Information form.",
+      "type": "object",
+      "properties": {
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "senderEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "senderUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderName", "senderEmail", "message", "senderUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile containing AES-256-GCM encrypted username and email."
+    },
+    "/users/{userId}/vaultEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/VaultEntry" },
+      "description": "Owner-isolated Password Manager entries with AES-256-GCM encrypted username/email and password."
+    },
+    "/users/{userId}/scanLogs/{scanId}": {
+      "schema": { "$ref": "#/entities/ScanLog" },
+      "description": "Owner-isolated security scan history."
+    },
+    "/users/{userId}/securityEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/SecurityEvent" },
+      "description": "Owner-isolated sign-in and encryption audit log."
+    },
+    "/usernames/{usernameKey}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Unique handle reservation with AES-256-GCM encrypted email envelope (no list access, no plaintext PII)."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact messages sent to developer Abdullah Ansar; anyone can create a validated message and only verified developer admin can read/manage."
+    }
+  }
+}

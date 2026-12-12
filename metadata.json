@@ -1,0 +1,6 @@
+{
+  "name": "CyberShield 360",
+  "description": "Cybersecurity workspace with an AES-256-GCM encrypted credential vault, breach intelligence, malware scanner, email & link inspectors, and phishing training.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
